@@ -1,0 +1,29 @@
+# Claude Kit: `docker compose up -d` y abre http://localhost:8765
+services:
+  claude-kit:
+    image: jezuu/claude-kit:latest
+    container_name: claude-kit
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${KIT_PORT:-8765}:${KIT_PORT:-8765}"
+    environment:
+      KIT_PORT: "${KIT_PORT:-8765}"
+      KIT_AUTH: "${KIT_AUTH:-on}"
+      KIT_REGISTRATION: "${KIT_REGISTRATION:-open}"
+      KIT_PUBLIC_URL: "${KIT_PUBLIC_URL:-http://localhost:${KIT_PORT:-8765}}"
+      KIT_GOOGLE_CLIENT_ID: "${KIT_GOOGLE_CLIENT_ID:-}"
+      KIT_GOOGLE_CLIENT_SECRET: "${KIT_GOOGLE_CLIENT_SECRET:-}"
+      KIT_GITHUB_CLIENT_ID: "${KIT_GITHUB_CLIENT_ID:-}"
+      KIT_GITHUB_CLIENT_SECRET: "${KIT_GITHUB_CLIENT_SECRET:-}"
+    volumes:
+      - claude-kit-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  claude-kit-data:
