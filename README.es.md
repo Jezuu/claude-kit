@@ -34,7 +34,7 @@ Variables de entorno (ver [`.env.example`](.env.example)); todas son opcionales:
 | `KIT_PORT` | Puerto (por defecto 8765). |
 | `KIT_AUTH` | `on` (por defecto, hay que iniciar sesión) u `off` (una sola persona en local, sin login). |
 | `KIT_REGISTRATION` | `open` (por defecto) o `closed` (nadie nuevo puede crear cuenta). |
-| `KIT_PUBLIC_URL` | La dirección con la que abres la aplicación. Si la publicas en un dominio, ponla detrás de HTTPS y indícala aquí. |
+| `KIT_PUBLIC_URL` | La dirección con la que abres la aplicación, por ejemplo `https://kit.ejemplo.com`. Indícala cuando pongas la aplicación detrás de un proxy inverso (Nginx Proxy Manager, Traefik, Caddy…): así acepta las peticiones de esa dirección. El proxy debe apuntar al puerto del contenedor (8765). |
 | `KIT_GOOGLE_CLIENT_ID/SECRET`, `KIT_GITHUB_CLIENT_ID/SECRET` | Inicio de sesión opcional con Google y GitHub. Los botones solo aparecen si se configuran. Callback: `<KIT_PUBLIC_URL>/api/auth/oauth/<google o github>/callback`. |
 
 No incluido: verificación del correo ni recuperar o cambiar la contraseña (necesitan un servicio de correo). Mientras tanto, usa `KIT_REGISTRATION=closed` cuando ya se hayan registrado las personas que quieras.

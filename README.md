@@ -34,7 +34,7 @@ Environment variables (see [`.env.example`](.env.example)); all are optional:
 | `KIT_PORT` | Port (default 8765). |
 | `KIT_AUTH` | `on` (default, sign-in required) or `off` (single local person, no sign-in). |
 | `KIT_REGISTRATION` | `open` (default) or `closed` (nobody new can create an account). |
-| `KIT_PUBLIC_URL` | The address you open the app with. If you publish it on a domain, put it behind HTTPS and set it here. |
+| `KIT_PUBLIC_URL` | The address you open the app with, for example `https://kit.example.com`. Set it when you put the app behind a reverse proxy (Nginx Proxy Manager, Traefik, Caddy…): the app then accepts requests for that address. The proxy must forward to the container port (8765). |
 | `KIT_GOOGLE_CLIENT_ID/SECRET`, `KIT_GITHUB_CLIENT_ID/SECRET` | Optional sign-in with Google and GitHub. The buttons only appear when configured. Callback URL: `<KIT_PUBLIC_URL>/api/auth/oauth/<google or github>/callback`. |
 
 Not included: email verification and password reset or change (they need an email service). Until then, use `KIT_REGISTRATION=closed` once the people you want have signed up.
